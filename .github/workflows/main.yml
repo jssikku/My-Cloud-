@@ -25,7 +25,12 @@ jobs:
       - name: Unzip project and build debug APK
         run: |
           ls -la
-          for f in *.zip; do echo "Unzipping $f"; unzip -o "$f" || true; done
+          for f in *; do
+            if [ -f "$f" ] && [ "$(head -c 2 "$f")" = "PK" ]; then
+              echo "Unzipping $f"
+              unzip -o "$f" || true
+            fi
+          done
           ls -la
           chmod +x gradlew
           ./gradlew :app:assembleDebug --stacktrace
